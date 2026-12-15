@@ -1,0 +1,9 @@
+node_modules/
+.mongodb-binaries/
+.env
+.env.local
+.env.*.local
+coverage/
+logs/
+*.log
+.DS_Store
