@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College FAQ Helper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">College FAQ Helper</span>
+                    <span class="brand-sub">Student Support Portal</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#ask-section" class="nav-link">Ask Form</a>
+                <a href="#response-section" class="nav-link">Response</a>
+                <span class="nav-pill">
+                    <span class="nav-pill-dot" aria-hidden="true"></span>
+                    Help Desk Active
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        <section class="hero">
+            <span class="hero-eyebrow">Day 8 • College Inquiry Desk</span>
+            <h1 class="hero-title">College FAQ Helper</h1>
+            <p class="hero-description">
+                Have a question about admissions, exam schedules, library hours, or campus facilities?
+                Type your question below and click <strong>Ask</strong> to submit and view your inquiry right away.
+            </p>
+        </section>
+
+        <div class="workspace-grid">
+            <section id="ask-section" class="card card-form" aria-labelledby="form-heading">
+                <div class="card-header">
+                    <span class="step-badge step-badge-navy">Question Form</span>
+                    <h2 id="form-heading" class="card-title">Ask a Question</h2>
+                    <p class="card-subtitle">Enter a clear campus or academic question to submit it via POST.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('index') }}" class="faq-form">
+                    <label for="question" class="form-label">Your Question</label>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="question"
+                            name="question"
+                            class="form-input{% if error %} is-invalid{% endif %}"
+                            value="{{ question }}"
+                            placeholder="e.g., What are the library hours during exam week?"
+                            required
+                            pattern=".*\S.*"
+                            title="Please enter a question (blank spaces alone are not allowed)."
+                            maxlength="500"
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="btn-primary">
+                            <span>Ask</span>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    {% if error %}
+                        <p class="error-banner" role="alert">{{ error }}</p>
+                    {% endif %}
+
+                    <div class="form-footer">
+                        <span class="form-hint">Your submitted question stays visible in the input box.</span>
+                        {% if question %}
+                            <a href="{{ url_for('index') }}" class="reset-link">Clear</a>
+                        {% endif %}
+                    </div>
+                </form>
+
+                <div class="topic-guide">
+                    <span class="topic-label">Common Question Topics</span>
+                    <div class="topic-list">
+                        <span class="topic-chip">Admissions</span>
+                        <span class="topic-chip">Library Hours</span>
+                        <span class="topic-chip">Exam Schedule</span>
+                        <span class="topic-chip">Tuition &amp; Fees</span>
+                        <span class="topic-chip">Campus Wi-Fi</span>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="response-section"
+                class="card card-response{% if question %} has-response{% endif %}"
+                aria-labelledby="response-heading"
+                aria-live="polite"
+            >
+                <div class="card-header">
+                    <span class="step-badge step-badge-emerald">Helper Response</span>
+                    <h2 id="response-heading" class="card-title">Submitted Inquiry</h2>
+                    <p class="card-subtitle">Your question and confirmation appear below after submission.</p>
+                </div>
+
+                {% if question %}
+                    <div class="response-content">
+                        <div class="status-badge">
+                            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5"></path>
+                            </svg>
+                            <span>Question Submitted</span>
+                        </div>
+
+                        <div class="submitted-block">
+                            <span class="block-label">You Asked</span>
+                            <p class="submitted-question">{{ question }}</p>
+                        </div>
+
+                        <div class="reply-block">
+                            <span class="block-label">College FAQ Helper Reply</span>
+                            <p class="reply-message">
+                                Thanks for submitting your question! Our helper page has received your inquiry safely.
+                                For official details, check the Student Portal or visit the Campus Help Desk
+                                (Monday – Friday, 9:00 AM – 5:00 PM).
+                            </p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <path d="M12 17h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="empty-title">No question asked yet</h3>
+                        <p class="empty-text">
+                            Type your question in the form on the left and click <strong>Ask</strong>.
+                            Your submitted question and confirmation reply will display here.
+                        </p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>College FAQ Helper &bull; Day 8 Python Flask Form &amp; Response Page</p>
+        </div>
+    </footer>
+</body>
+</html>
