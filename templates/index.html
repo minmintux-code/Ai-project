@@ -9,14 +9,24 @@
 <body>
 <main>
   <h1>College FAQ Helper</h1>
+  <p>Ask about the library, exams, attendance, bus pass, hostel or certificates.</p>
   <form method="post">
     <label for="question">Your question</label>
     <input id="question" name="question" value="{{ question }}" autofocus>
     <button type="submit">Ask</button>
   </form>
-  {% if question %}
-  <section class="reply">
-    <p>You asked: {{ question }}</p>
+  {% if result %}
+  <section class="reply {{ result.mode }}">
+    <p>{{ result.answer }}</p>
+    {% if result.source %}
+    <p class="source">Source: FAQ section "{{ result.source }}"</p>
+    {% endif %}
+    {% if result.mode == "ai" %}
+    <p class="note">Written by AI from the FAQ. Check important details.</p>
+    {% endif %}
+    {% if result.mode == "faq" %}
+    <p class="note">This is the FAQ text itself. AI was not used.</p>
+    {% endif %}
   </section>
   {% endif %}
 </main>
